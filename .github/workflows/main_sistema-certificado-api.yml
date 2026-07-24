@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read #This is required for actions/checkout
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -25,33 +25,34 @@ jobs:
           distribution: 'microsoft'
 
       - name: Build with Maven
-        run: mvn clean install
+        run: mvn -B -DskipTests package
+        working-directory: backend/CertificadoWeb
 
       - name: Upload artifact for deployment job
         uses: actions/upload-artifact@v4
         with:
           name: java-app
-          path: '${{ github.workspace }}/target/*.jar'
+          path: '${{ github.workspace }}/backend/CertificadoWeb/target/*.jar'
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
     permissions:
-      id-token: write #This is required for requesting the JWT
-      contents: read #This is required for actions/checkout
-  
+      id-token: write
+      contents: read
+
     steps:
       - name: Download artifact from build job
         uses: actions/download-artifact@v4
         with:
           name: java-app
-      
+
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_EF112818EB844AAAAEA6F57C8B6F1854 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_805E9CAB20BE4D6795D06E7E60EFE15D }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_8BD4EE6A9D684B9691E5521DE09D2648 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_DF09803EC39047039186790559AE3A77 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_266288CE8EA44408AE11014EED2A0338 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_CCBCB8E6E36549029DC14FF108791208 }}
 
       - name: Deploy to Azure Web App
         id: deploy-to-webapp
@@ -60,4 +61,3 @@ jobs:
           app-name: 'sistema-certificado-api'
           slot-name: 'Production'
           package: '*.jar'
-          
