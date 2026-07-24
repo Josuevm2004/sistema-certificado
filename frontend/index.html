@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Certificados de Posesión - Formato Oficial A4">
+    <title>Sistema de Certificados de Posesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-institucional">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="#" onclick="navigateTo('formulario')">
+                Sistema de Certificados de Posesión
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <button class="btn btn-nav active" id="nav-formulario" onclick="navigateTo('formulario')">
+                            Nuevo Certificado
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-nav" id="nav-historial" onclick="navigateTo('historial')">
+                            Historial
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notificaciones Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;" id="toastContainer"></div>
+
+    <div class="container-fluid px-4 py-4">
+
+        <!-- PÁGINA: FORMULARIO -->
+        <section class="page active" id="page-formulario">
+
+            <div class="page-header mb-4">
+                <h4 class="mb-1">Nuevo Certificado de Posesión</h4>
+                <p class="text-muted small mb-0">Complete los datos del formulario. La vista previa A4 se actualiza en tiempo real.</p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- COLUMNA IZQUIERDA: FORMULARIO -->
+                <div class="col-lg-5">
+
+                    <!-- A. DATOS DE LA ENTIDAD -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            A. Datos de la Entidad / Organización
+                        </div>
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label for="instNombre" class="form-label">Nombre de la Organización <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="instNombre"
+                                       placeholder="Ej: Comunidad Campesina de Asia"
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="instPartida" class="form-label">Base Legal y Datos Registrales</label>
+                                <textarea class="form-control" id="instPartida" rows="2"
+                                          placeholder="Ej: Reconocida por R.S. El 08 de Diciembre de 1929 - Ley N° 26&#10;Inscrita en el Tomo 46, Folio 65 al 66 R.P. - Cañete"
+                                          oninput="actualizarPreview()"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="instDireccion" class="form-label">Dirección de la Sede Institucional (Pie de página)</label>
+                                <input type="text" class="form-control" id="instDireccion"
+                                       placeholder="Ej: Panamericana Sur Km. 103 - Mz. R - Lote 7 - Rosario - Dist. Asia - Prov. Cañete - Depto. Lima"
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                            <div class="mb-2">
+                                <label class="form-label">Logo Institucional (opcional)</label>
+                                <input type="file" class="form-control" id="instLogo" accept="image/*" onchange="previewLogo(event)">
+                                <div class="form-text">Si no se adjunta logo, el título queda centrado.</div>
+                                <img id="logoPreviewImg" class="mt-2 logo-preview-img" style="display:none;" alt="Logo Preview">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- B. DATOS DEL CIUDADANO Y TERRENO -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            B. Datos del Ciudadano y Terreno
+                        </div>
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label for="correlativo" class="form-label">N° Correlativo del Certificado</label>
+                                <input type="text" class="form-control" id="correlativo"
+                                       placeholder="Ej: 013681 C.C.A."
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="nombreCompleto" class="form-label">Nombre Completo del Posesionario <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="nombreCompleto"
+                                       placeholder="Ej: ADRIANA CEFERINA TRUJILLO PONCE"
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="dni" class="form-label">Número de DNI <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="dni"
+                                           placeholder="Ej: 80093640" maxlength="12"
+                                           oninput="actualizarPreview()">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tipoTerreno" class="form-label">Tipo de Terreno</label>
+                                    <input type="text" class="form-control" id="tipoTerreno"
+                                           placeholder="Ej: VIVIENDA"
+                                           oninput="actualizarPreview()">
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-4">
+                                    <label for="largo" class="form-label">Largo (m)</label>
+                                    <input type="number" class="form-control" id="largo"
+                                           placeholder="Ej: 10" step="any"
+                                           oninput="calcularArea(); actualizarPreview();">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="ancho" class="form-label">Ancho (m)</label>
+                                    <input type="number" class="form-control" id="ancho"
+                                           placeholder="Ej: 30" step="any"
+                                           oninput="calcularArea(); actualizarPreview();">
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="area" class="form-label">Área Total (m²)</label>
+                                    <input type="text" class="form-control" id="area"
+                                           placeholder="Auto" readonly>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="medidasTexto" class="form-label">Dimensiones / Texto de Medidas</label>
+                                <input type="text" class="form-control" id="medidasTexto"
+                                       placeholder="Ej: 10 X 30 METROS"
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="sector" class="form-label">Sector / Zona</label>
+                                    <input type="text" class="form-control" id="sector"
+                                           placeholder="Ej: VILLA DEL MAR - ETAPA II"
+                                           oninput="actualizarPreview()">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="manzana" class="form-label">Manzana (MZ)</label>
+                                    <input type="text" class="form-control" id="manzana"
+                                           placeholder="Ej: V-5"
+                                           oninput="actualizarPreview()">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="lote" class="form-label">Lote</label>
+                                    <input type="text" class="form-control" id="lote"
+                                           placeholder="Ej: 06"
+                                           oninput="actualizarPreview()">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="lugar" class="form-label">Datos Adicionales de Ubicación / Referencia</label>
+                                <input type="text" class="form-control" id="lugar"
+                                       placeholder="Ej: DISTRITO DE ASIA, PROVINCIA DE CAÑETE Y DEPARTAMENTO DE LIMA"
+                                       oninput="actualizarPreview()">
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- C. FECHA Y PÁRRAFO DE CIERRE -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            C. Fecha y Párrafo de Cierre
+                        </div>
+                        <div class="card-body">
+
+                            <div class="mb-3">
+                                <label for="fecha" class="form-label">Fecha del Certificado</label>
+                                <input type="date" class="form-control" id="fecha"
+                                       oninput="actualizarPreview()">
+                                <div class="form-text">Por defecto se utiliza la fecha de hoy.</div>
+                            </div>
+
+                            <div class="mb-2">
+                                <label for="observaciones" class="form-label">Párrafo de Cierre Formal</label>
+                                <textarea class="form-control" id="observaciones" rows="3"
+                                          placeholder="Ej: SE EXPIDE EL PRESENTE CERTIFICADO DE POSESIÓN A SOLICITUD DEL INTERESADO Y PARA LOS FINES QUE CONSIDERE CONVENIENTE."
+                                          oninput="actualizarPreview()"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            D. Firmas de Entidades
+                        </div>
+                        <div class="card-body">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input firma-entidad-check" type="checkbox" value="PRESIDENTE" id="firmaPresidente" onchange="actualizarPreview()">
+                                        <label class="form-check-label" for="firmaPresidente">Presidente</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input firma-entidad-check" type="checkbox" value="TESORERO" id="firmaTesorero" onchange="actualizarPreview()">
+                                        <label class="form-check-label" for="firmaTesorero">Tesorero</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input firma-entidad-check" type="checkbox" value="FISCAL" id="firmaFiscal" onchange="actualizarPreview()">
+                                        <label class="form-check-label" for="firmaFiscal">Fiscal</label>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input firma-entidad-check" type="checkbox" value="SECRETARIA" id="firmaSecretaria" onchange="actualizarPreview()">
+                                        <label class="form-check-label" for="firmaSecretaria">Secretaria</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="d-flex gap-2 flex-wrap mb-5">
+                        <button class="btn btn-primary" id="btnGuardar" onclick="guardarCertificado()">
+                            Guardar Certificado
+                        </button>
+                        <button class="btn btn-success" onclick="descargarPDF()">
+                            Descargar PDF (A4)
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="limpiarFormulario()">
+                            Limpiar formulario
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA: VISTA PREVIA PLANTILLA A4 -->
+                <div class="col-lg-7">
+                    <div class="sticky-top" style="top: 76px;">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>Vista Previa del Certificado (Formato A4)</span>
+                                <span class="badge bg-secondary small">Times New Roman</span>
+                            </div>
+                            <div class="card-body p-2" style="overflow-x: auto;">
+
+                                <div id="certificatePreview" class="a4-sheet-container times-roman-style">
+                                    <div class="a4-sheet-border">
+
+                                        <!-- Encabezado con Logo al costado -->
+                                        <div class="a4-header-row" id="a4HeaderRow">
+                                            <div class="a4-logo-box" id="certLogoBox" style="display:none;">
+                                                <img id="certLogo" class="a4-logo-img" alt="Logo">
+                                            </div>
+                                            <div class="a4-header-text">
+                                                <h2 class="a4-inst-name" id="certInstNombre">COMUNIDAD CAMPESINA DE ASIA</h2>
+                                                <div class="a4-inst-legal" id="certInstPartida">
+                                                    Reconocida por R.S. El 08 de Diciembre de 1929 - Ley N° 26<br>
+                                                    Inscrita en el Tomo 46, Folio 65 al 66 R.P. - Cañete
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- N° Correlativo -->
+                                        <div class="a4-correlativo-row" id="certCorrelativoBox">
+                                            N° <span id="certCorrelativo">013681 C.C.A.</span>
+                                        </div>
+
+                                        <!-- Título Principal -->
+                                        <div class="a4-title-banner-noray">
+                                            <h1>CERTIFICADO DE POSESIÓN</h1>
+                                        </div>
+
+                                        <!-- Frase de Apertura y Texto Puente -->
+                                        <div class="a4-intro-section">
+                                            <p class="a4-intro-heading">LOS QUE SE SUSCRIBEN MIEMBROS DE LA JUNTA DIRECTIVA DE LA <span id="certInstRefHeader">COMUNIDAD CAMPESINA DE ASIA</span>.</p>
+                                            <p class="a4-cert-label">CERTIFICA QUE EL COMUNERO(A) O SEÑOR(A):</p>
+
+                                            <div class="a4-person-name" id="certNombre">ADRIANA CEFERINA TRUJILLO PONCE</div>
+                                            <div class="a4-person-dni">IDENTIFICADO CON DNI N° <strong id="certDni">80093640</strong></div>
+                                        </div>
+
+                                        <!-- Detalles del Terreno -->
+                                        <div class="a4-land-details">
+                                            <p>ES POSESIONARIO DE UN TERRENO DE <strong id="certTipoTerreno">VIVIENDA</strong> DE <strong id="certMedidas">10 X 30 METROS</strong>, DE UN ÁREA TOTAL DE <strong id="certArea">300.00 M²</strong>.</p>
+                                            <p>UBICADO EN EL SECTOR DE: <span id="certSector">VILLA DEL MAR - ETAPA II</span></p>
+
+                                            <div class="a4-mz-lote-row">
+                                                <div>MZ: <strong id="certManzana">V-5</strong></div>
+                                                <div>LOTE: <strong id="certLote">06</strong></div>
+                                            </div>
+
+                                            <p class="a4-location-full" id="certLugar">DISTRITO DE ASIA, PROVINCIA DE CAÑETE Y DEPARTAMENTO DE LIMA.</p>
+                                        </div>
+
+                                        <!-- Colindancias con puntos hasta el margen -->
+                                        <div class="a4-colindancias-box">
+                                            <div class="a4-colindancias-title">DATOS ADICIONALES UBICACIÓN CON LAS SIGUIENTES COLINDANCIAS:</div>
+                                            <div class="a4-colindancia-row"><span class="lbl">POR EL NORTE :</span><span class="dots-leader"></span></div>
+                                            <div class="a4-colindancia-row"><span class="lbl">POR EL SUR &nbsp; :</span><span class="dots-leader"></span></div>
+                                            <div class="a4-colindancia-row"><span class="lbl">POR EL ESTE &nbsp;:</span><span class="dots-leader"></span></div>
+                                            <div class="a4-colindancia-row"><span class="lbl">POR EL OESTE:</span><span class="dots-leader"></span></div>
+                                        </div>
+
+                                        <!-- Párrafo de Cierre Formal -->
+                                        <p class="a4-expedicion-text" id="certObservaciones">
+                                            SE EXPIDE EL PRESENTE CERTIFICADO DE POSESIÓN A SOLICITUD DEL INTERESADO Y PARA LOS FINES QUE CONSIDERE CONVENIENTE.
+                                        </p>
+
+                                        <!-- Fecha -->
+                                        <div class="a4-date-line" id="certFechaLugar">
+                                            3 DE DICIEMBRE DEL 2024
+                                        </div>
+
+                                        <!-- Firmas y QR Code -->
+                                        <div class="a4-signatures-qr-grid">
+                                            <div class="a4-sig-col" id="certFirmas">
+                                                <div class="a4-signatures-empty"></div>
+                                            </div>
+
+                                            <!-- QR Code -->
+                                            <div class="a4-qr-col">
+                                                <img id="certQr" class="a4-qr-img"
+                                                     src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=certificado-preview"
+                                                     alt="QR Verificación">
+                                                <div class="a4-qr-code-txt" id="certCodigo">013681</div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Pie de Página -->
+                                        <div class="a4-footer-address" id="certPie">
+                                            Panamericana Sur Km. 103 - Mz. R - Lote 7 - Rosario - Dist. Asia - Prov. Cañete - Depto. Lima
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PÁGINA: HISTORIAL -->
+        <section class="page" id="page-historial">
+            <div class="page-header mb-4">
+                <h4 class="mb-1">Historial de Certificados</h4>
+                <p class="text-muted small mb-0">Busque, visualice o elimine certificados emitidos.</p>
+            </div>
+            <div class="row g-2 mb-3">
+                <div class="col-md-8">
+                    <input type="text" class="form-control" id="searchInput"
+                           placeholder="Buscar por nombre, DNI o código..."
+                           oninput="buscarCertificados()">
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-primary w-100" onclick="cargarHistorial()">Actualizar</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historialBody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">No hay certificados registrados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Modal eliminación -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmar eliminación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    ¿Está seguro de eliminar este certificado? Se eliminará definitivamente de la base de datos.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmarEliminar()">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+/* ================================================
+   SISTEMA DE CERTIFICADOS - ESTILOS INSTITUCIONALES
+   Bootstrap 5 base + estilos personalizados A4
+   ================================================ */
+
+/* Colores institucionales (estilo gobierno/municipal, no IA) */
+:root {
+    --color-primario: #1a3a5c;      /* Azul marino institucional */
+    --color-secundario: #2c5f8a;    /* Azul medio */
+    --color-acento: #c8a84b;        /* Dorado institucional */
+    --color-fondo: #f5f5f0;         /* Blanco hueso */
+    --color-borde: #d0d0c8;
+    --color-texto: #1e1e1e;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 0.925rem;
+}
+
+/* ---- Navbar ---- */
+.bg-institucional {
+    background-color: var(--color-primario) !important;
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.navbar-brand {
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    color: #fff !important;
+}
+
+.btn-nav {
+    color: rgba(255,255,255,0.85);
+    background: transparent;
+    border: none;
+    font-size: 0.88rem;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.btn-nav:hover, .btn-nav.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+}
+
+/* ---- Página ---- */
+.page { display: none; }
+.page.active { display: block; }
+
+.page-header h4 {
+    color: var(--color-primario);
+    font-weight: 700;
+    border-left: 4px solid var(--color-acento);
+    padding-left: 10px;
+}
+
+/* ---- Cards ---- */
+.card {
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+
+.card-header {
+    background-color: #edeee8;
+    border-bottom: 1px solid var(--color-borde);
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-primario);
+    padding: 0.6rem 1rem;
+}
+
+.card-body {
+    background-color: #fff;
+}
+
+/* ---- Formulario ---- */
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #3a3a3a;
+    margin-bottom: 4px;
+}
+
+.form-control, .form-select {
+    font-size: 0.875rem;
+    border-radius: 4px;
+    border: 1px solid #bbbbb5;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(44,95,138,0.12);
+}
+
+.form-control[readonly] {
+    background-color: #f0f0eb;
+}
+
+.form-text {
+    font-size: 0.77rem;
+    color: #777;
+}
+
+/* ---- Botones ---- */
+.btn-primary {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-secundario);
+    border-color: var(--color-secundario);
+}
+
+.btn-success {
+    background-color: #2e6b40;
+    border-color: #2e6b40;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.btn-success:hover {
+    background-color: #255636;
+    border-color: #255636;
+}
+
+.btn-outline-secondary {
+    font-size: 0.875rem;
+}
+
+/* ---- Logo preview ---- */
+.logo-preview-img {
+    max-width: 100px;
+    max-height: 70px;
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    padding: 4px;
+}
+
+/* ---- Tabla historial ---- */
+.table th {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-primario);
+    background-color: #edeee8;
+}
+
+.table td {
+    font-size: 0.85rem;
+    vertical-align: middle;
+}
+
+/* ---- Badges ---- */
+.badge-valido {
+    background-color: #2e6b40;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
+.badge-eliminado {
+    background-color: #8b1a1a;
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
+/* ================================================
+   HOJA A4 - VISTA PREVIA DEL CERTIFICADO
+   ================================================ */
+
+.times-roman-style {
+    font-family: 'Times New Roman', Times, serif !important;
+    color: #000 !important;
+}
+
+.a4-sheet-container {
+    width: 794px;
+    min-width: 794px;
+    background: #fff;
+    margin: 0 auto;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+}
+
+.a4-sheet-border {
+    border: none;
+    padding: 2cm 2.5cm 2cm 3.0cm;
+    min-height: 1060px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.a4-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.a4-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.a4-logo-img {
+    max-width: 90px;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.a4-header-text {
+    flex: 1;
+    text-align: center;
+}
+
+.a4-inst-name {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #000000;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    letter-spacing: 0.01em;
+}
+
+.a4-inst-legal {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.35;
+}
+
+/* Título Sin Raya Superior */
+.a4-title-banner-noray {
+    text-align: center;
+    border-bottom: 2px double #1e293b;
+    padding: 0.4rem 0;
+    margin: 0.6rem 0 1.2rem 0;
+}
+
+.a4-title-banner-noray h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #0f172a;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.a4-intro-section {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.a4-intro-heading {
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.a4-cert-label {
+    font-weight: 400;
+    margin-bottom: 0.4rem;
+}
+
+.a4-person-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000000;
+    margin-bottom: 2px;
+    letter-spacing: 0.02em;
+}
+
+.a4-person-dni {
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.a4-land-details {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: #000000;
+    margin-bottom: 1rem;
+}
+
+.a4-land-details p {
+    margin-bottom: 0.3rem;
+}
+
+.a4-mz-lote-row {
+    display: flex;
+    gap: 4rem;
+    margin: 0.4rem 0;
+    font-weight: 400;
+}
+
+.a4-location-full {
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.a4-colindancias-box {
+    font-size: 0.9rem;
+    line-height: 1.85;
+    color: #000000;
+    margin-bottom: 1.2rem;
+}
+
+.a4-colindancias-title {
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.a4-correlativo-row {
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+    color: #000;
+}
+
+.a4-colindancia-row {
+    display: flex;
+    align-items: baseline;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    text-transform: uppercase;
+}
+
+.a4-colindancia-row .lbl {
+    flex-shrink: 0;
+    min-width: 130px;
+    font-weight: 400;
+}
+
+.dots-leader {
+    flex: 1;
+    border-bottom: 1.5px dotted #000;
+    height: 1px;
+    align-self: flex-end;
+    margin-bottom: 4px;
+}
+
+.a4-expedicion-text {
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: #000000;
+    margin-bottom: 1.2rem;
+}
+
+.a4-date-line {
+    text-align: right;
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: #000000;
+    margin-bottom: 2rem;
+}
+
+.a4-signatures-qr-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.a4-sig-col {
+    flex: 1;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.a4-sig-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.a4-sig-row:last-child {
+    margin-bottom: 0;
+}
+
+.a4-sig-row-single {
+    justify-content: center;
+}
+
+.a4-sig-item {
+    max-width: 220px;
+    flex: 1;
+    text-align: center;
+}
+
+.a4-sig-stamp-space {
+    min-height: 45px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 2px;
+}
+
+.a4-sig-line {
+    font-size: 0.75rem;
+    color: #000;
+    margin-bottom: 2px;
+}
+
+.a4-sig-role {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000000;
+}
+
+.a4-signatures-empty {
+    min-height: 118px;
+}
+
+.a4-qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 90px;
+    flex-shrink: 0;
+    align-self: center;
+    margin-bottom: 20px;
+}
+
+.a4-qr-img {
+    width: 80px;
+    height: 80px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    display: block;
+}
+
+.a4-qr-code-txt {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: #444;
+    text-align: center;
+    word-break: break-all;
+    font-family: Arial, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.a4-qr-status-txt {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: #000;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.a4-footer-address {
+    margin-top: 2.4rem;
+    border-top: 1.5px solid #000;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
+    letter-spacing: 0.02em;
+}

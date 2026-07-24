@@ -1,0 +1,26 @@
+# Build outputs
+target/
+*.class
+
+# Runtime uploads and generated files
+uploads/
+backend/CertificadoWeb/uploads/
+
+# IDE/editor files
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local environment files
+.env
+.env.*
+application-local.properties
